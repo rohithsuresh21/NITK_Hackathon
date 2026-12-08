@@ -43,6 +43,14 @@ Exactly 6 lines. Each line must describe a different visual or value moment from
 
 hastags:
 8–12 highly relevant hashtags. lowercase. nospaces.
+
+category:
+One word for the main subject.
+
+output format:
+Reply with exactly these four fields, in this order, separated by the | character:
+title | category | summary | hashtags
+Do not add field names, markdown or any other text. Do not use | inside a field.
     """
     try:
         response = model.generate_content(f"{prompt}\n\nUSER MESSAGE: {user_input}")
