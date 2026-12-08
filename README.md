@@ -1,27 +1,60 @@
-# NITK_Hackathon
-People share and save thousands of social media links daily, but most are lost in "saved" folders or buried in chat histories. Social Saver AI transforms these raw links into a searchable, categorized library of insights, making it a powerful tool for content creators, researchers, and casual browsers alike.
+<div align="center">
 
-## Overview
-Social Saver AI is a full-stack automation tool designed to help content creators and researchers manage the "link overload" problem. By sending a social media link (Instagram, Twitter, etc.) to a WhatsApp bot, the system uses Gemini 2.5 Flash to analyze the content and instantly pushes a structured summary to a live Web Dashboard.
+<img width="100%" alt="Social Saver AI" src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,100:ea580c&height=220&section=header&text=Social%20Saver%20AI&fontSize=48&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Send%20a%20link%20on%20WhatsApp%2C%20find%20it%20later&descSize=17&descAlignY=58"/>
 
-## Key Features
-WhatsApp-First Input: Save content on the go without downloading a new app.
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) ![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-1C69FF?style=for-the-badge&logo=googlegemini&logoColor=white) ![Firebase](https://img.shields.io/badge/Firebase-DD2C00?style=for-the-badge&logo=firebase&logoColor=white) ![Twilio](https://img.shields.io/badge/Twilio-F22F46?style=for-the-badge&logo=twilio&logoColor=white)
 
-+AI Synthesis (Gemini 2.5 Flash): Generates titles, categories, and 6-line summaries.
-+Smart Source Detection: Automatically tags content source.
-+Real-time Live Dashboard: Database syncs instantly to the frontend using Firebase.
+### [🎬 Watch the demo](https://youtu.be/krQpA2Bh9T8)
 
-##Layer	Technology:
-Backend	      Python (Flask)
-AI Model	    Google Gemini 2.5 Flash
-Database	    Firebase Realtime Database
-Messaging	    Twilio WhatsApp API
-Frontend	    HTML5, CSS3, Firebase JS SDK
+</div>
 
-## How It Works
-1. User Sends Link: A link is shared to the WhatsApp bot.
-2. Flask Processing: The backend receives the message and triggers the Gemini 2.5 Flash model.
-3. AI Analysis: Gemini follows a strict prompt to extract a catchy title and a 6-line summary.
-4. Database Push: The analyzed data is pushed to the recipes node in Firebase.
-5. Dashboard Update: The index.html frontend listens for changes and displays the new card instantly.
+---
 
+## ✨ What it does
+
+Links saved in chats and "saved" folders are easy to lose. Send one to a WhatsApp bot with a few words about it, and it lands on a web dashboard you can search and filter. Built for a hackathon at NITK.
+
+| | Feature | Detail |
+|:-:|---|---|
+| 💬 | **WhatsApp input** | No new app to install |
+| 🧠 | **Gemini 2.5 Flash** | Writes up the link from the words you send |
+| 🏷️ | **Source tags** | Instagram, Twitter or blog |
+| ⚡ | **Live dashboard** | New saves appear through Firebase |
+
+## 🧭 How it works
+
+```mermaid
+flowchart LR
+  W[WhatsApp] --> T[Twilio webhook] --> F[Flask] --> G[Gemini 2.5 Flash]
+  F --> D[(Firebase Realtime Database)] --> B[Web dashboard]
+```
+
+## ⚡ Run it
+
+```bash
+git clone https://github.com/rohithsuresh21/NITK_Hackathon.git
+cd NITK_Hackathon
+pip install -r requirements.txt
+```
+
+1. Put your Firebase `serviceAccountKey.json` in the project folder.
+2. Replace the placeholder Gemini key in `app.py`, and the placeholder Firebase settings in `index.html`.
+3. Run `python app.py`, expose port 5000 over https, and set `<your address>/whatsapp` as the webhook in the Twilio WhatsApp sandbox.
+4. Open `index.html` in a browser.
+
+Do not commit real keys.
+
+## 🔍 Good to know
+
+- This is a hackathon prototype for local use. It does not verify webhook senders and has no sign-in, so do not expose it publicly as it stands.
+- Gemini does not open the link; it works from the URL and your words.
+
+---
+
+<div align="center">
+
+Built by **[Rohith M S](https://github.com/rohithsuresh21)** · IIT Indore
+
+<img width="100%" alt="" src="https://capsule-render.vercel.app/api?type=waving&color=0:ea580c,100:0f172a&height=100&section=footer"/>
+
+</div>

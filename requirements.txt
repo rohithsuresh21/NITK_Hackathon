@@ -1,0 +1,4 @@
+flask
+google-generativeai
+firebase-admin
+twilio
